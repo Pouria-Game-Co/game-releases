@@ -1,0 +1,6 @@
+<!doctype html><html lang="fa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اژدهاگام</title></head><body style="background:#0b2e35;color:#ffd76a;font-family:sans-serif;text-align:center;padding-top:40vh">در حال بارگذاری اژدهاگام…<script>
+(async()=>{let s='';for(let i=0;i<10;i++){s+=await (await fetch('parts/p'+i+'.txt')).text();}
+const bin=atob(s),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+document.open();document.write(await new Response(stream).text());document.close();})();
+</script></body></html>
